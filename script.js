@@ -21,9 +21,9 @@ const PROJECTS = [
     copy: 'npm i llmf', bug: 'llmfree-js'
   },
   {
-    name: 'Cpy2', theme: 'sand', tags: ['C11', 'Pre-alpha'], soon: true,
+    name: 'Cpy2', theme: 'sand', tags: ['C11', 'Pre-alpha'],
     desc: 'Ngôn ngữ kịch bản cú pháp kiểu Python, viết bằng C11, chạy trên một máy ảo bytecode duy nhất. Hiện mới có đặc tả.',
-    links: []
+    links: [['Github', `https://github.com/${USER}/Cpy2`],
   }
 ];
 // ================================
