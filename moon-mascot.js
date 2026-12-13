@@ -1,18 +1,18 @@
-/* Linh vật trăng pixel: <script src="moon-mascot.js" defer></script>
-   Bỏ nền đen ở góc: thêm data-sky="off" vào thẻ script. */
+/* Pixel moon mascot (night). Top-right corner, no background. Loaded by script.js on the home page. */
 (() => {
   const noSky = document.currentScript?.dataset.sky === "off";
   const host = document.createElement("div");
+  host.id = "moon-mascot";
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML = `<style>
-  .wrap{position:fixed;top:0;left:0;z-index:9999;pointer-events:none}
+  .wrap{position:fixed;top:0;right:0;z-index:9999;pointer-events:none}
   button{all:unset;display:block;position:relative;width:170px;height:170px;pointer-events:auto;cursor:pointer;
-    background:#000;border-radius:0 0 100% 0;transform:translate(-34%,-34%);
+    transform:translate(24%,-24%);
     transition:transform .5s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   button.nosky{background:none}
   .out,button:focus-visible{transform:translate(0,0)}
   button:focus-visible .act{outline:2px dashed #cecfdc}
-  .bob{position:absolute;left:16px;top:16px;animation:bob 6s ease-in-out infinite}
+  .bob{position:absolute;right:16px;top:16px;animation:bob 6s ease-in-out infinite}
   .act{display:block;transition:scale .12s}
   button:active .act{scale:1.15 .82}
   svg{display:block;width:112px;height:112px;overflow:visible}
@@ -23,8 +23,8 @@
     button:hover .star{animation-duration:.8s}
   }
   .act.jump{animation:jump .8s cubic-bezier(.3,1.4,.5,1)!important}
-  i{position:absolute;left:68px;top:68px;width:8px;height:8px}
-  @keyframes bob{0%,70%,100%{translate:0 0}20%,50%{translate:0 4px}35%{translate:0 0}80%{translate:12px 12px}84%{translate:9px 9px}88%{translate:12px 12px}}
+  i{position:absolute;right:68px;top:68px;width:8px;height:8px}
+  @keyframes bob{0%,70%,100%{translate:0 0}20%,50%{translate:0 4px}35%{translate:0 0}80%{translate:-12px 12px}84%{translate:-9px 9px}88%{translate:-12px 12px}}
   @keyframes twinkle{50%{opacity:.15}}
   @keyframes wiggle{25%{rotate:-9deg}75%{rotate:9deg}}
   @keyframes jump{30%{scale:1.2}100%{rotate:360deg}}

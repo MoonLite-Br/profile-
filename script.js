@@ -3,29 +3,25 @@ const USER = 'MoonLite-Br'; // GitHub username
 
 const PROJECTS = [
   {
-    name: 'Cpy', color: '#8b7bff', status: 'Maintenance',
+    tags: ['Language','Self-hosting','Python-like'], name: 'Cpy', color: '#8b7bff', status: 'Maintenance',
     desc: 'A self-hosting programming language with Python-inspired syntax. The 1.x line now receives bug fixes only.',
-    term: [['$', 'cpy hello.cpi'], ['#', 'source files use the .cpi extension']],
     links: [['GitHub', `https://github.com/${USER}/Cpy`]]
   },
   {
-    name: 'llmf (llmfree)', color: '#3ddbc0', status: 'Alpha',
+    tags: ['Python 3.8+','CLI','MIT'], name: 'llmf (llmfree)', color: '#3ddbc0', status: 'Alpha',
     desc: 'Free, keyless LLM access in one call, with automatic fallback between providers. Standard library only, plus an OpenAI-compatible server.',
-    term: [['$', 'pip install -U llmf'], ['$', 'llmf "Explain the GIL"']],
     links: [['GitHub', `https://github.com/${USER}/llmfree`], ['PyPI', 'https://pypi.org/project/llmf/']],
     copy: 'pip install -U llmf'
   },
   {
-    name: 'llmfree-js', color: '#f4a77a', status: 'Released',
+    tags: ['Node.js','ESM','Zero deps'], name: 'llmfree-js', color: '#f4a77a', status: 'Released',
     desc: 'The Node port of llmf: ESM, zero dependencies, and a CLI that mirrors the Python one.',
-    term: [['$', 'npm i llmf'], ['#', 'same CLI flags as the Python version']],
     links: [['GitHub', `https://github.com/${USER}/llmfree-js`], ['npm', 'https://www.npmjs.com/package/llmf']],
     copy: 'npm i llmf'
   },
   {
-    name: 'Cpy2', color: '#e7c36d', status: 'Coming soon', soon: true,
+    tags: ['C11','Bytecode VM','Pre-alpha'], name: 'Cpy2', color: '#e7c36d', status: 'Coming soon', soon: true,
     desc: 'A scripting language with Python-inspired syntax, written in C11 and running on a single bytecode VM. Specification stage only.',
-    term: [['$', 'make'], ['$', 'make check']],
     links: []
   }
 ];
@@ -46,16 +42,16 @@ $('#theme').addEventListener('click', () => {
 
 // --- Menu
 const menu = $('#menu'), mbtn = $('#menu-btn');
-let isHome = false, mascotLoading = false;
-const mascotHost = () => [...document.body.children].find(e => e.shadowRoot);
+let isHome = false, mascotsLoaded = false;
 function syncMascot() {
-  const h = mascotHost();
-  if (h) h.hidden = !isHome || !menu.hidden;
-  else if (isHome && !mascotLoading) {
-    mascotLoading = true;
-    const s = document.createElement('script');
-    s.src = 'moon-mascot.js';
-    document.body.append(s);
+  document.querySelectorAll('#moon-mascot, #sun-mascot').forEach(h => { h.hidden = !isHome || !menu.hidden; });
+  if (isHome && !mascotsLoaded) {
+    mascotsLoaded = true;
+    ['sun-mascot.js', 'moon-mascot.js'].forEach(src => {
+      const s = document.createElement('script');
+      s.src = src;
+      document.body.append(s);
+    });
   }
 }
 const setMenu = open => {
@@ -90,10 +86,9 @@ route();
 const grid = $('#projects-grid');
 grid.innerHTML = PROJECTS.map(p => `
   <article class="card" style="--c:${p.color}">
-    <div class="card-top"><h3>${p.name}</h3><span class="state">${p.status}</span></div>
+    <div class="card-top"><h3 class="glass">${p.name}</h3><span class="state">${p.status}</span></div>
     <p>${p.desc}</p>
-    <pre class="term" tabindex="0" aria-label="Terminal preview">${p.term.map(([k, t]) =>
-      k === '#' ? `<span class="c"># ${t}</span>` : `<span class="p">$</span> ${t}`).join('\n')}</pre>
+    <div class="pills">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
     <div class="links">
       ${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}
       ${p.copy ? `<button type="button" data-copy="${p.copy}">Copy install command</button>` : ''}
