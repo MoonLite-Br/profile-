@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MoonLite – Independent developer</title>
-<meta name="description" content="MoonLite's profile: the Cpy and Cpy2 programming languages, llmf for Python and Node, and a bug-report form that runs on GitHub Issues.">
+<meta name="description" content="MoonLite's profile: the Cpy and Cpy2 programming languages, and llmf for Python and Node.">
 <meta name="theme-color" content="#080a12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,16 +44,6 @@
 
 <main>
   <section id="home" class="view hero">
-    <svg class="cosmos" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g transform="rotate(-16 400 250)" fill="none" stroke="currentColor" stroke-opacity=".28">
-        <ellipse cx="400" cy="250" rx="330" ry="110"/>
-        <ellipse cx="400" cy="250" rx="230" ry="76" stroke-dasharray="3 7"/>
-        <ellipse cx="400" cy="250" rx="130" ry="44"/>
-        <circle r="7" fill="#3ddbc0" stroke="none"><animateMotion dur="22s" repeatCount="indefinite" path="M400,140 a330,110 0 1,1 -0.01,0"/></circle>
-        <circle r="5" fill="#9b86ff" stroke="none"><animateMotion dur="14s" repeatCount="indefinite" path="M400,174 a230,76 0 1,0 -0.01,0"/></circle>
-        <circle r="3.5" fill="#f4c3a2" stroke="none"><animateMotion dur="8s" repeatCount="indefinite" path="M400,206 a130,44 0 1,1 -0.01,0"/></circle>
-      </g>
-    </svg>
     <div class="profile">
       <img id="avatar" alt="GitHub avatar" width="132" height="132">
       <h1 id="name">MoonLite</h1>
@@ -61,45 +51,54 @@
       <div class="row">
         <a class="btn" href="#projects">View projects</a>
         <a class="btn ghost" href="#about">About me</a>
-        <a class="btn ghost" href="#report">Report a bug</a>
       </div>
-      <div class="row">
-        <a class="btn ghost" id="gh-btn" href="https://github.com/MoonLite-Br" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn ghost" href="https://pypi.org/project/llmf/" target="_blank" rel="noopener">PyPI</a>
-        <a class="btn ghost" href="https://www.npmjs.com/package/llmf" target="_blank" rel="noopener">npm</a>
+      <div class="social">
+        <a id="gh-btn" href="https://github.com/MoonLite-Br" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/llmf/" target="_blank" rel="noopener">PyPI</a>
+        <a href="https://www.npmjs.com/package/llmf" target="_blank" rel="noopener">npm</a>
+        <a href="#report">Report a bug</a>
       </div>
     </div>
   </section>
 
   <section id="about" class="view wrap">
     <h2>About</h2>
-    <div class="panel">
-      <p class="lead">I'm an independent developer. I go by MoonLite-Br on GitHub and sign my PyPI releases as Html. I like small tools that run anywhere and can be read from start to finish, programming languages included.</p>
-      <p id="gh-stats" class="hint"></p>
-    </div>
-    <div class="cols">
-      <div class="panel"><h3>What I build</h3><ul>
-        <li>Cpy and Cpy2, programming languages with Python-inspired syntax.</li>
-        <li>llmf, a Python library and CLI for free, keyless LLM access.</li>
-        <li>A Node port of llmf that sits next to the Python CLI.</li>
-        <li>Bots, games and command-line tools for personal use.</li>
-      </ul></div>
-      <div class="panel"><h3>Tech</h3>
-        <div class="tags"><span>Python</span><span>C11</span><span>Node.js ESM</span><span>Termux</span><span>GitHub Actions</span><span>PyPI</span><span>npm</span></div>
+    <div class="bento">
+      <div class="panel b-intro">
+        <p class="lead">I'm an independent developer. I like small tools that run anywhere and can be read from start to finish, programming languages included.</p>
+        <p class="hint">I'm MoonLite-Br on GitHub and I sign my PyPI releases as Html.</p>
+        <p id="gh-stats" class="hint"></p>
       </div>
-      <div class="panel"><h3>Principles</h3><ul>
-        <li>No third-party dependencies until they earn their place.</li>
-        <li>It has to run on a phone, through Termux.</li>
-        <li>Write the spec first. Every change ships with a test.</li>
-      </ul></div>
-    </div>
-    <div class="panel"><h3>Journey</h3>
-      <ul class="tl">
-        <li><b>Cpy 1.x</b>The first self-hosting language. It now receives bug fixes only.</li>
-        <li><b>llmf 0.1 to 0.7</b>From a small client to a library with a CLI, an OpenAI-compatible server and a chat UI.</li>
-        <li><b>llmfree-js</b>llmf ported to Node one version at a time, following the changelog.</li>
-        <li><b>Cpy2</b>Phase 0: the specification and test suite come before the interpreter.</li>
-      </ul>
+      <div class="panel b-tech">
+        <h3>Tech</h3>
+        <div class="pills"><span>Python</span><span>C11</span><span>Node.js</span><span>Termux</span><span>GitHub Actions</span><span>PyPI</span><span>npm</span></div>
+      </div>
+      <div class="panel b-build">
+        <h3>What I build</h3>
+        <ul>
+          <li>Cpy and Cpy2, languages with Python-inspired syntax.</li>
+          <li>llmf, a Python library and CLI for free, keyless LLM access.</li>
+          <li>A Node port of llmf next to the Python CLI.</li>
+          <li>Bots, games and command-line tools for personal use.</li>
+        </ul>
+      </div>
+      <div class="panel b-rules">
+        <h3>Principles</h3>
+        <ul>
+          <li>No third-party dependencies until they earn their place.</li>
+          <li>It has to run on a phone, through Termux.</li>
+          <li>Write the spec first. Every change ships with a test.</li>
+        </ul>
+      </div>
+      <div class="panel b-path">
+        <h3>Journey</h3>
+        <ol class="tl">
+          <li><b>Cpy 1.x</b><span>The first self-hosting language. It now receives bug fixes only.</span></li>
+          <li><b>llmf 0.1 to 0.7</b><span>From a small client to a library with a CLI, an OpenAI-compatible server and a chat UI.</span></li>
+          <li><b>llmfree-js</b><span>llmf ported to Node one version at a time, following the changelog.</span></li>
+          <li><b>Cpy2</b><span>Phase 0: the specification and test suite come before the interpreter.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -107,29 +106,40 @@
     <h2>Featured projects</h2>
     <div class="grid" id="projects-grid"></div>
   </section>
-
   <section id="report" class="view wrap">
     <h2>Report a bug</h2>
-    <p class="hint">Reports go through GitHub Issues, so you need a GitHub account. I get a notification from GitHub; you never have to email me.</p>
-    <form id="bug" class="panel">
+    <p class="intro">Found something broken in one of my projects? Send the details here and they land straight in my inbox. You don't need an account, and I never ask for your email address.</p>
+    <form id="bug" class="panel form">
       <label for="f-project">Project
         <select id="f-project">
           <option>Cpy</option><option>llmf (llmfree)</option><option>llmfree-js</option><option>Cpy2</option><option>This website</option>
         </select>
       </label>
       <label for="f-title">Title <input id="f-title" required maxlength="120" placeholder="One sentence describing the bug" autocomplete="off"></label>
-      <label for="f-desc">What happened <textarea id="f-desc" rows="4" required></textarea></label>
-      <label for="f-steps">Steps to reproduce <textarea id="f-steps" rows="3" placeholder="1. Run...&#10;2. ..."></textarea></label>
-      <label for="f-env">Environment <input id="f-env" placeholder="For example: Termux, Android 14, Python 3.12" autocomplete="off"></label>
-      <p class="hint">Screenshots and files: after you continue, GitHub opens the new issue. Drag and drop your files into the description there.</p>
-      <button class="btn" type="submit">Continue on GitHub</button>
-      <p id="status" class="hint" aria-live="polite"></p>
+      <label for="f-desc">What happened <textarea id="f-desc" rows="5" required maxlength="4000"></textarea></label>
+      <label for="f-steps">Steps to reproduce <span class="opt">Optional</span> <textarea id="f-steps" rows="4" maxlength="2000" placeholder="1. Run...&#10;2. ..."></textarea></label>
+      <label for="f-env">Environment <span class="opt">Optional</span> <input id="f-env" maxlength="300" placeholder="For example: Termux, Android 14, Python 3.12" autocomplete="off"></label>
+      <div class="field">
+        <label for="f-files">Screenshots or files <span class="opt">Optional</span></label>
+        <input type="file" id="f-files" multiple accept="image/*,.txt,.log,.json,.zip,.pdf">
+        <p class="hint">Up to 3 files, 3 MB each.</p>
+        <ul id="f-list" class="files"></ul>
+      </div>
+      <input class="hp" id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="ts"></div>
+      <div class="actions">
+        <button class="btn" type="submit" id="f-send">Send report</button>
+        <p id="status" role="status"></p>
+      </div>
       <p id="counter" class="hint"></p>
     </form>
   </section>
 </main>
 
-<footer class="wrap"><p>© 2026 MoonLite. Static site on GitHub Pages. <a href="#home">Back to home</a><br>Background rendered with WebGL Fluid Background (MIT, Thomas Kabalin, based on Pavel Dobryakov's project).</p></footer>
+<footer class="wrap">
+  <p>© 2026 MoonLite. Static site on GitHub Pages.</p>
+  <p>Background rendered with WebGL Fluid Background (MIT, Thomas Kabalin, based on Pavel Dobryakov's project).</p>
+</footer>
 <script src="script.js" defer></script>
 </body>
 </html>
