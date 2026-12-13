@@ -4,7 +4,7 @@ const ISSUES_REPO = `${USER}/${USER}.github.io`;  // repo that receives bug repo
 
 const PROJECTS = [
   {
-    name: 'Cpy', theme: 'indigo', tags: ['Language', 'Self-hosting'],
+    name: 'Cpy', theme: 'night', tags: ['Language', 'Self-hosting'],
     desc: 'A self-hosting programming language with Python-inspired syntax. The 1.x line now receives bug fixes only.',
     links: [['GitHub', `https://github.com/${USER}/Cpy`]]
   },
@@ -15,13 +15,13 @@ const PROJECTS = [
     copy: 'pip install -U llmf'
   },
   {
-    name: 'llmfree-js', theme: 'peach', tags: ['Node.js', 'ESM', 'Zero deps'], bug: 'llmfree-js',
+    name: 'llmfree-js', theme: 'night', tags: ['Node.js', 'ESM', 'Zero deps'], bug: 'llmfree-js',
     desc: 'The Node port of llmf: ESM, zero dependencies, and a CLI that mirrors the Python one.',
     links: [['GitHub', `https://github.com/${USER}/llmfree-js`], ['npm', 'https://www.npmjs.com/package/llmf']],
     copy: 'npm i llmf'
   },
   {
-    name: 'Cpy2', theme: 'sand', tags: ['C11', 'Pre-alpha'], soon: true,
+    name: 'Cpy2', theme: 'night', tags: ['C11', 'Pre-alpha'], soon: true,
     desc: 'A scripting language with Python-inspired syntax, written in C11 and running on a single bytecode VM. Specification stage only.',
     links: []
   }
