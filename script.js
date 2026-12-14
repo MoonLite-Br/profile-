@@ -8,7 +8,7 @@ const PROJECTS = [
     links: [['GitHub', `https://github.com/${USER}/Cpy`]]
   },
   {
-    tags: ['Python 3.8+','CLI','MIT'], name: 'llmf (llmfree)', color: '#3ddbc0', status: 'Alpha',
+    tags: ['Python 3.8+','CLI','MIT'], name: 'llmfree', color: '#3ddbc0', status: 'Alpha',
     desc: 'Free, keyless LLM access in one call, with automatic fallback between providers. Standard library only, plus an OpenAI-compatible server.',
     links: [['GitHub', `https://github.com/${USER}/llmfree`], ['PyPI', 'https://pypi.org/project/llmf/']],
     copy: 'pip install -U llmf'
@@ -29,7 +29,7 @@ const PROJECTS = [
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
-const REPORT_API = '';        // your Worker URL, e.g. 'https://moonlite-reports.YOURNAME.workers.dev'
+const REPORT_API = 'https://moonlite-reports.tranvu198026.workers.dev';        // your Worker URL, e.g. 'https://moonlite-reports.YOURNAME.workers.dev'
 const TURNSTILE_SITEKEY = ''; // optional: Cloudflare Turnstile site key
 
 // --- Theme
