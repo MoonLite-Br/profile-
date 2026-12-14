@@ -368,4 +368,6 @@ Modern evergreen browsers (Chrome, Firefox, Safari, Edge).
 
 ## License
 
-MIT
+Licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 MoonLite
