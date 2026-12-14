@@ -63,7 +63,7 @@ const setMenu = open => {
 };
 mbtn.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
 // --- Pages by #hash (older Vietnamese hashes still work)
 const ALIAS = { 'trang-chu': 'home', 'gioi-thieu': 'about', 'du-an': 'projects' };
@@ -119,6 +119,63 @@ fetch(`https://api.github.com/users/${USER}`)
   .catch(() => { avatar.src = `https://github.com/${USER}.png?size=264`; });
 
 // --- Bug report: sent to a Cloudflare Worker, which emails the owner
+
+// --- Themed project dropdown (replaces the native select)
+const OPTIONS = [['Cpy', 'Cpy'], ['llmf (llmfree)', 'llmfree'], ['llmfree-js', 'llmfree-js'], ['Cpy2', 'Cpy2'], ['This website', 'This website']];
+const dd = $('#dd'), ddBtn = $('#dd-btn'), ddList = $('#dd-list');
+const CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ddList.innerHTML = OPTIONS.map(([v, l], i) => `<li role="option" id="opt-${i}" data-v="${v}" aria-selected="${i === 0}"><span>${l}</span>${CHECK}</li>`).join('');
+let ddIdx = 0;
+const ddOpts = [...ddList.children];
+function ddSet(i) {
+  ddIdx = i;
+  ddOpts.forEach((o, k) => { o.setAttribute('aria-selected', k === i); o.classList.toggle('act', k === i); });
+  $('#f-project').value = OPTIONS[i][0];
+  $('#dd-val').textContent = OPTIONS[i][1];
+  ddList.setAttribute('aria-activedescendant', `opt-${i}`);
+}
+function ddOpen(open) {
+  ddList.hidden = !open;
+  ddBtn.setAttribute('aria-expanded', open);
+  if (open) { ddList.focus(); ddOpts.forEach((o, k) => o.classList.toggle('act', k === ddIdx)); }
+  else if (document.activeElement === ddList) ddBtn.focus();
+}
+ddBtn.addEventListener('click', () => ddOpen(ddList.hidden));
+ddBtn.addEventListener('keydown', e => {
+  if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); ddOpen(true); }
+});
+ddList.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) { ddSet(ddOpts.indexOf(li)); ddOpen(false); ddBtn.focus(); }
+});
+ddList.addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowDown') { e.preventDefault(); ddSet(Math.min(ddIdx + 1, ddOpts.length - 1)); }
+  else if (k === 'ArrowUp') { e.preventDefault(); ddSet(Math.max(ddIdx - 1, 0)); }
+  else if (k === 'Home') { e.preventDefault(); ddSet(0); }
+  else if (k === 'End') { e.preventDefault(); ddSet(ddOpts.length - 1); }
+  else if (k === 'Enter' || k === ' ') { e.preventDefault(); ddOpen(false); ddBtn.focus(); }
+  else if (k === 'Escape') { e.stopPropagation(); ddOpen(false); ddBtn.focus(); }
+  else if (k === 'Tab') ddOpen(false);
+});
+document.addEventListener('pointerdown', e => { if (!ddList.hidden && !dd.contains(e.target)) ddOpen(false); });
+ddSet(0);
+
+// --- Themed validation (replaces the browser's pop-up bubbles)
+const RULES = [['#f-title', '#e-title', 'Add a short title for the bug.'], ['#f-desc', '#e-desc', 'Tell me what happened.']];
+function validate() {
+  let first = null;
+  RULES.forEach(([f, e, msg]) => {
+    const el = $(f), bad = !el.value.trim();
+    $(e).textContent = bad ? msg : '';
+    el.setAttribute('aria-invalid', bad);
+    if (bad && !first) first = el;
+  });
+  if (first) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  return !first;
+}
+RULES.forEach(([f, e]) => $(f).addEventListener('input', () => { $(e).textContent = ''; $(f).setAttribute('aria-invalid', 'false'); }));
+
 const form = $('#bug'), status = $('#status'), send = $('#f-send'), fileInput = $('#f-files');
 const MAX_FILES = 3, MAX_BYTES = 3 * 1024 * 1024;
 const say = (t, bad) => { status.textContent = t; status.className = bad ? 'err' : 'ok'; };
@@ -157,6 +214,7 @@ const b64 = f => new Promise((ok, no) => {
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!REPORT_API) return;
+  if (!validate()) return;
   const fs = [...fileInput.files];
   if (fs.length > MAX_FILES || fs.some(f => f.size > MAX_BYTES)) return say(`Please attach up to ${MAX_FILES} files, ${size(MAX_BYTES)} each.`, true);
   send.disabled = true;

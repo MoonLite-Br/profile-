@@ -130,14 +130,20 @@
   <section id="report" class="view wrap">
     <h2>Report a bug</h2>
     <p class="intro">Found something broken in one of my projects? Send the details here and they land straight in my inbox. You don't need an account, and I never ask for your email address.</p>
-    <form id="bug" class="panel form">
-      <label for="f-project">Project
-        <select id="f-project">
-          <option>Cpy</option><option value="llmf (llmfree)">llmfree</option><option>llmfree-js</option><option>Cpy2</option><option>This website</option>
-        </select>
-      </label>
-      <label for="f-title">Title <input id="f-title" required maxlength="120" placeholder="One sentence describing the bug" autocomplete="off"></label>
-      <label for="f-desc">What happened <textarea id="f-desc" rows="5" required maxlength="4000"></textarea></label>
+    <form id="bug" class="panel form" novalidate>
+      <div class="field">
+        <span class="lab" id="lab-project">Project</span>
+        <div class="dd" id="dd">
+          <button type="button" class="dd-btn" id="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-project dd-btn">
+            <span id="dd-val">Cpy</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="dd-list" id="dd-list" role="listbox" tabindex="-1" aria-labelledby="lab-project" hidden></ul>
+        </div>
+        <input type="hidden" id="f-project" value="Cpy">
+      </div>
+      <label for="f-title">Title <input id="f-title" required maxlength="120" placeholder="One sentence describing the bug" autocomplete="off" aria-describedby="e-title"><span class="err" id="e-title" role="alert"></span></label>
+      <label for="f-desc">What happened <textarea id="f-desc" rows="5" required maxlength="4000" aria-describedby="e-desc"></textarea><span class="err" id="e-desc" role="alert"></span></label>
       <label for="f-steps">Steps to reproduce <span class="opt">Optional</span> <textarea id="f-steps" rows="4" maxlength="2000" placeholder="1. Run...&#10;2. ..."></textarea></label>
       <label for="f-env">Environment <span class="opt">Optional</span> <input id="f-env" maxlength="300" placeholder="For example: Termux, Android 14, Python 3.12" autocomplete="off"></label>
       <div class="field">
