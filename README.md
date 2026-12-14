@@ -368,5 +368,4 @@ Modern evergreen browsers (Chrome, Firefox, Safari, Edge).
 
 ## License
 
-No explicit license file is present in the upstream repository.  
-If you fork this site, consider adding an MIT (or other) license of your choice so others know how they may reuse the code and assets.
+MIT
