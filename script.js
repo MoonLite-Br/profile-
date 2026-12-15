@@ -42,14 +42,12 @@ $('#theme').addEventListener('click', () => {
 
 // --- Menu
 const menu = $('#menu'), mbtn = $('#menu-btn');
-let isHome = false, isAbout = false, mascotsLoaded = false, extraLoaded = false;
+let isHome = false, mascotsLoaded = false, extraLoaded = false;
 const load = src => { const s = document.createElement('script'); s.src = src; document.body.append(s); };
 function syncMascot() {
   document.querySelectorAll('#moon-mascot, #sun-mascot').forEach(h => { h.hidden = !isHome || !menu.hidden; });
-  const x = $('#x-mascot');
-  if (x) x.hidden = !isAbout || !menu.hidden;
   if (isHome && !mascotsLoaded) { mascotsLoaded = true; ['sun-mascot.js', 'moon-mascot.js'].forEach(load); }
-  if (isAbout && !extraLoaded) { extraLoaded = true; load('x-mascot.js'); }
+  if (document.body.dataset.view === 'projects' && !extraLoaded) { extraLoaded = true; load('x-mascot.js'); }
 }
 const setMenu = open => {
   menu.hidden = !open;
@@ -72,7 +70,6 @@ function route() {
   views.forEach(x => x.classList.toggle('on', x === v));
   document.body.dataset.view = v.id;
   isHome = v.id === 'home';
-  isAbout = v.id === 'about';
   document.querySelectorAll('#menu a, .inline a').forEach(a => a.classList.toggle('cur', a.hash === '#' + v.id));
   setMenu(false);
   scrollTo(0, 0);
