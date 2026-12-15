@@ -14,8 +14,8 @@
 html{scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.7 var(--font);transition:background .25s,color .25s}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
-body::before{z-index:-2;background:var(--bgimg) center/cover no-repeat;opacity:var(--img)}
-body::after{z-index:-1;background:var(--ov)}
+body::before{z-index:-3;background:var(--bgimg) center/cover no-repeat;opacity:var(--img)}
+body::after{z-index:-2;background:var(--ov)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 
